@@ -5,12 +5,12 @@ Image=ghcr.io/grayespinoza/glance:v0.8.6
 NoNewPrivileges=true
 PublishPort=127.0.0.1:8080:8080
 ReadOnly=true
-Volume=%h/.repo/glance-config/assets:/app/assets
-Volume=%h/.repo/glance-config/config:/app/config
+Volume=%h/Repositories/glance-config/assets:/app/assets
+Volume=%h/Repositories/glance-config/config:/app/config
 Volume=/etc/localtime:/etc/localtime:ro
 
 [Service]
 Restart=always
 
 [Install]
-WantedBy=user.target
+WantedBy=default.target

@@ -6,11 +6,11 @@ Environment=TRILIUM_UID=1000 TRILIUM_GID=1000 TRILIUM_GENERAL_NOAUTHENTICATION=t
 Image=docker.io/triliumnext/trilium:v0.105.0
 NoNewPrivileges=true
 PublishPort=127.0.0.1:8100:8080
-Volume=%h/.repo/trilium-notes/data:/home/node/trilium-data
+Volume=%h/Repositories/trilium-notes/data:/home/node/trilium-data
 Volume=/etc/localtime:/etc/localtime:ro
 
 [Service]
 Restart=always
 
 [Install]
-WantedBy=user.target
+WantedBy=default.target
