@@ -1,0 +1,13 @@
+# FileName=mitra
+[Container]
+DropCapability=ALL
+Image=ghcr.io/a11delavar/mitra:0.9
+NoNewPrivileges=true
+PublishPort=127.0.0.1:8090:3000
+Volume=%h/Repositories/quadlets/mitra:/app/data
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
