@@ -1,0 +1,19 @@
+# FileName=wealthfolio
+[Container]
+Environment=WF_LISTEN_ADDR=0.0.0.0:8088
+Environment=WF_DB_PATH=/data/wealthfolio.db
+Environment=WF_AUTH_REQUIRED=false
+Environment=WF_SECRET_KEY_FILE=/run/secrets/wealthfolio_key
+DropCapability=ALL
+Image=docker.io/wealthfolio/wealthfolio:3.13.1
+NoNewPrivileges=true
+PublishPort=127.0.0.1:8100:8088
+Volume=%h/Repositories/quadlets/wealthfolio:/data
+Volume=%h/Repositories/quadlets/wealthfolio-key:/run/secrets/wealthfolio_key:ro
+UserNS=keep-id
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
